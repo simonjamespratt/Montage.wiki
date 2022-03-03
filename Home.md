@@ -128,6 +128,14 @@ Guarantees that the last selected item will _not_ be selected next; it avoids _i
 ## Periodic
 Allows for specifying the probability that the last selected item will be selected next, in other words a way of controlling _immediate_ repetition. Setting the chance of repetition to 0 will be mean there is no chance of repetition whereas 1 will guarantee repetition. Setting it to a value between 0 and 1 will change the chance of repetition proportionately. Note that this strategy only controls immediate repetition, not the chance of repetition within a set of selections.
 
+## Ratio
+Creates a type of probability distribution for items in the selectable list. It requires that a list of numbers, to be used as _ratios_, is provided. Each item in the _ratios_ list corresponds to an item in the selectable list. Internally, the strategy then forms a final list of selectable items with the right number of entries for each selectable according to the ratios provided. An item from the final list is selected until the list is exhausted (serial process) and then the serial cycle starts again. This is best explained with an example!
+
+```
+```
+
+The 
+
 ## Serial
 This strategy follows the [Serialism](https://en.wikipedia.org/wiki/Serialism) approach. After the selection of an initial list item (which is done with equal probability for all items), subsequent calls to get an item will prevent previously selected numbers from being selected again until all other possible list items have been selected.
 
