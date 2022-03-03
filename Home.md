@@ -97,6 +97,28 @@ A strategy that simply cycles through items in a list. Its default setting is to
 [3, 2, 1, 2, 3...].   bidirectional, starting moving backwards
 ```
 
+## No Repetition
+Guarantees that the last selected item will _not_ be selected next; it avoids _immediate_ repetition of items. It is equivalent to using the Periodic strategy with the chance of repetition set to 0.
+
+## Periodic
+Allows for specifying the probability that the last selected item will be selected next, in other words a way of controlling _immediate_ repetition. Setting the chance of repetition to 0 will be mean there is no chance of repetition whereas 1 will guarantee repetition. Setting it to a value between 0 and 1 will change the chance of repetition proportionately. Note that this strategy only controls immediate repetition, not the chance of repetition within a set of selections.
+
+## Walk
+Takes a [random walk](https://en.wikipedia.org/wiki/Random_walk) through items in a list. By setting the max step, you limit the items selectable to ± max step around the last selected item. Within that sub range, there is equal probability of selection. The most basic form of Walk looks like this:
+
+```
+Given a list of [1, 2, 3, 4, 5], a max step of 1 and a starting number of 3:
+The next number can only be [2, 3, 4]
+
+The output of 10 selections might look something like this:
+[3, 2, 2, 1, 2, 3, 4, 3, 3, 4]
+```
+
+Note:
+* the first item is selected with equal probability from the whole list
+* you cannot set a max step that is greater than the length of the list
+* where the step size in either direction exceeds the ends of the list, the sub range is restricted
+
 # Glossary
 ## Figure
 A collection of particles at different points in time (created by choosing settings for each of the selection strategies).
