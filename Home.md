@@ -87,7 +87,7 @@ These are used for selecting items. Selection strategies are used to select dura
 The most basic selection strategy. It selects items at random with equal probability of selection (uniform distribution).
 
 ## Cycle
-A strategy that simple cycles through items in a list. Its default setting is to only cycle forwards through the list repeatedly. It can also cycle backwards and can be bidirectional.
+A strategy that simply cycles through items in a list. Its default setting is to only cycle forwards through the list repeatedly. It can also cycle backwards and can be bidirectional.
 
 ### Examples
 ```
@@ -95,7 +95,7 @@ A strategy that simple cycles through items in a list. Its default setting is to
 [3, 2, 1, 3, 2, 1...] unidirectional, backwards
 [1, 2, 3, 2, 1...]    bidirectional, starting moving forwards
 [3, 2, 1, 2, 3...].   bidirectional, starting moving backwards
-``
+```
 
 # Glossary
 ## Figure
