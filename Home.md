@@ -17,10 +17,33 @@ This is a four part process:
 4. Choose how many events the figure should have
 
 # Duration Strategies
-The strategies for creating the list of possible durations the generator select from when making events.
+The strategies for creating the list of possible durations the generator selects from when making events. The strategies are listed in alphabetical order. But it is worth looking at the Prescribed strategy as a starting point.
 
-## Prescribed
-The simplest of the duration strategies. This allows you to explicitly set each duration value in a durations list.
+## Geometric
+This strategy creates a list of durations by calculating a [geometric progression](https://en.wikipedia.org/wiki/Geometric_progression) (also known as a geometric sequence) between the start and end values (in ms) of a range (closed) with the number steps specified. The first and last values in the list are the start and end of the range respectively.
+
+Here is how the sequence is calculated (in pseudocode):
+
+```
+// calculate the common ratio:
+commonRatio = pow((rangeEnd / rangeStart), (1 / noOfSteps - 1))
+
+// for each step (term in the sequence, starting at 0): 
+for(i = 0; i < noOfSteps; i++) {
+    rangeStart * pow(commonRatio, i);
+}
+```
+
+### Example
+Given a range of 256 to 4096 and 5 steps being required, the common ratio will be 2 and the sequence will be as follows:
+
+```
+0: 256 * 2^0 = 256 (2^0 = 1)
+1: 256 * 2^1 = 512 (2^1 = 2)
+2: 256 * 2^2 = 1024 (2^2 = 4)
+3: 256 * 2^3 = 2048 (2^3 = 8)
+4: 256 * 2^4 = 4096 (2^4 = 16)
+```
 
 ## Multiples
 Takes a list of values and multiplies each one by a base increment (in ms) to form a list of durations. The list of values can be created either by providing a (closed) range or by hand-crafting the list of values.
@@ -54,30 +77,25 @@ Given a base increment of 100ms, a range of 1-3 and a deviation factor of 0.5, t
 
 Also note that the range of deviation is the full factor _either side_ of the value, rather than half of the factor either side.
 
-## Geometric
-This strategy creates a list of durations by calculating a [geometric progression](https://en.wikipedia.org/wiki/Geometric_progression) (also known as a geometric sequence) between the start and end values (in ms) of a range (closed) with the number steps specified. The first and last values in the list are the start and end of the range respectively.
+## Prescribed
+The simplest of the duration strategies. This allows for explicitly setting each duration value in a durations list.
 
-Here is how the sequence is calculated (in pseudocode):
-```
-// calculate the common ratio:
-commonRatio = pow((rangeEnd / rangeStart), (1 / noOfSteps - 1))
+# Selection Strategies
+These are used for selecting items. Selection strategies are used to select durations from a duration list in order to create onsets for events and they are used to select a particle from a particle list when creating events. Most make use of probability algorithms. These are listed alphabetically. It is worth looking at the Basic strategy as a starting point.
 
-// for each step (term in the sequence, starting at 0): 
-for(i = 0; i < noOfSteps; i++) {
-    rangeStart * pow(commonRatio, i);
-}
-```
+## Basic
+The most basic selection strategy. It selects items at random with equal probability of selection (uniform distribution).
 
-### Example
-Given a range of 256 to 4096 and 5 steps being required, the common ratio will be 2 and the sequence will be as follows:
+## Cycle
+A strategy that simple cycles through items in a list. Its default setting is to only cycle forwards through the list repeatedly. It can also cycle backwards and can be bidirectional.
 
+### Examples
 ```
-0: 256 * 2^0 = 256 (2^0 = 1)
-1: 256 * 2^1 = 512 (2^1 = 2)
-2: 256 * 2^2 = 1024 (2^2 = 4)
-3: 256 * 2^3 = 2048 (2^3 = 8)
-4: 256 * 2^4 = 4096 (2^4 = 16)
-```
+[1, 2, 3, 1, 2, 3...] unidirectional, forwards
+[3, 2, 1, 3, 2, 1...] unidirectional, backwards
+[1, 2, 3, 2, 1...]    bidirectional, starting moving forwards
+[3, 2, 1, 2, 3...].   bidirectional, starting moving backwards
+``
 
 # Glossary
 ## Figure
