@@ -89,6 +89,9 @@ The most basic selection strategy. It selects items at random with equal probabi
 ## Cycle
 A strategy that simply cycles through items in a list. Its default setting is to only cycle forwards through the list repeatedly. It can also cycle backwards and can be bidirectional.
 
+## Granular Walk
+See Walk. The difference between this and Walk is that this will return fractional numbers within a sub range rather than integers. It is also configured differently. It requires the caller to provide a _deviation factor_ rather than an absolute value for the maximum step (as is the case for Walk). The deviation factor can be thought of as a fraction/proportion of the whole range (size of the list of items). Granular Walk will calculate the absolute value for the maximum step from the deviation factor supplied to it.
+
 ### Examples
 ```
 [1, 2, 3, 1, 2, 3...] unidirectional, forwards
