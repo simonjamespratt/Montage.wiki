@@ -114,9 +114,11 @@ The output might look like this:
 [a, b, b, c, c, c] or
 [a, a, b, c, c, c] or
 [a, a, a, b, c, c]
-
-And so on. At the end of each of these sets, both lists have used each of their items once, so they will both repeat their serial process.
 ```
+And so on.
+
+At the end of each of these sets, both lists have used each of their items once, so they are both due to repeat their serial process.
+
 Notice in the above example that both the selectable items list and the groupings list are exhausted (according to serial process) at the same time. This is because both lists are the same length. If they were different lengths, their serial "cycles" would overlap.
 
 
