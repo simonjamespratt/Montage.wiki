@@ -100,6 +100,26 @@ See Walk. The difference between this and Walk is that this will return fraction
 [3, 2, 1, 2, 3...].   bidirectional, starting moving backwards
 ```
 
+## Grouped Repetition
+Picks an item from a list and repeats it a number of times. The strategy is provided with _groupings_ which is a list of numbers. It picks a number from the groupings list and an item to repeat. When the item has been repeated the right amount of times, it selects another number from the groupings list and another item to repeat. And so on. Each item to select and each item from the groupings must be used before either one can be repeated. In other words, both the selectable items and the groupings are using serial process (see Serial strategy).
+
+This strategy is best explained with an example:
+```
+Given:
+- a list to select from: [a, b, c]
+- a groupings list [1, 2, 3]
+
+The output might look like this:
+
+[a, b, b, c, c, c] or
+[a, a, b, c, c, c] or
+[a, a, a, b, c, c]
+
+And so on. At the end of each of these sets, both lists have used each of their items once, so they will both repeat their serial process.
+```
+Notice in the above example that both the selectable items list and the groupings list are exhausted (according to serial process) at the same time. This is because both lists are the same length. If they were different lengths, their serial "cycles" would overlap.
+
+
 ## No Repetition
 Guarantees that the last selected item will _not_ be selected next; it avoids _immediate_ repetition of items. It is equivalent to using the Periodic strategy with the chance of repetition set to 0.
 
