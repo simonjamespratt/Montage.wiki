@@ -54,9 +54,8 @@ Given a base increment of 100ms, a range of 1-3 and a deviation factor of 0.5, t
 
 Also note that the range of deviation is the full factor _either side_ of the value, rather than half of the factor either side.
 
-## Prescribed
-
 ## Geometric
+This strategy creates a list of durations by calculating a [geometric progression](https://en.wikipedia.org/wiki/Geometric_progression) (also known as a geometric sequence) between the start and end values (in ms) of a range (closed) with the number steps specified. The first and last values in the list are the start and end of the range respectively.
 
 # Glossary
 ## Figure
