@@ -132,9 +132,18 @@ Allows for specifying the probability that the last selected item will be select
 Creates a type of probability distribution for items in the selectable list. It requires that a list of numbers, to be used as _ratios_, is provided. Each item in the _ratios_ list corresponds to an item in the selectable list. Internally, the strategy then forms a final list of selectable items with the right number of entries for each selectable according to the ratios provided. An item from the final list is selected until the list is exhausted (serial process) and then the serial cycle starts again. This is best explained with an example!
 
 ```
+Given:
+- a selectable list: [a, b, c]
+- a ratios list: [1, 2, 3]
+
+Ratio strategy creates an internal list:
+[a, b, b, c, c, c]
+
+Items then chosen according to serial process
+
 ```
 
-The 
+The use of the ratios gives close control over the likelihood of selection of each list item.
 
 ## Serial
 This strategy follows the [Serialism](https://en.wikipedia.org/wiki/Serialism) approach. After the selection of an initial list item (which is done with equal probability for all items), subsequent calls to get an item will prevent previously selected numbers from being selected again until all other possible list items have been selected.
