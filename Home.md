@@ -106,6 +106,9 @@ Guarantees that the last selected item will _not_ be selected next; it avoids _i
 ## Periodic
 Allows for specifying the probability that the last selected item will be selected next, in other words a way of controlling _immediate_ repetition. Setting the chance of repetition to 0 will be mean there is no chance of repetition whereas 1 will guarantee repetition. Setting it to a value between 0 and 1 will change the chance of repetition proportionately. Note that this strategy only controls immediate repetition, not the chance of repetition within a set of selections.
 
+## Serial
+This strategy follows the [Serialism](https://en.wikipedia.org/wiki/Serialism) approach. After the selection of an initial list item (which is done with equal probability for all items), subsequent calls to get an item will prevent previously selected numbers from being selected again until all other possible list items have been selected.
+
 ## Walk
 Takes a [random walk](https://en.wikipedia.org/wiki/Random_walk) through items in a list. By setting the max step, you limit the items selectable to ± max step around the last selected item. Within that sub range, there is equal probability of selection. The most basic form of Walk looks like this:
 
