@@ -19,6 +19,9 @@ This is a four part process:
 # Duration Strategies
 The strategies for creating the list of possible durations the generator select from when making events.
 
+## Prescribed
+The simplest of the duration strategies. This allows you to explicitly set each duration value in a durations list.
+
 ## Multiples
 Takes a list of values and multiplies each one by a base increment (in ms) to form a list of durations. The list of values can be created either by providing a (closed) range or by hand-crafting the list of values.
 
