@@ -8,13 +8,52 @@ The project is still in its infancy and is not functional. However I will be add
 ## Basic Principles
 The generator creates the number of events specified. It will start by giving the first event an onset of 0ms and select a particle to go at that onset. For subsequent events it will choose a duration value (from the list of durations) and add that duration value to the previous onset to give a value for this next onset. It will select a particle to be placed at that onset.
 
-## Configuring Settings for Figure Generation
+## Configuring Settings
 This is a four part process:
 
 1. Choose a strategy for creating a set of durations: Creates a list of durations that can be chosen from by the generator when it makes an event
 2. Choose a strategy that the generator uses for selecting which duration to choose from the durations list when making an event
 3. Choose a strategy for the generator to use for selecting which particle to place at each onset when making an event
 4. Choose how many events the figure should have
+
+# Duration Strategies
+The strategies for creating the list of possible durations the generator select from when making events.
+
+## Multiples
+Takes a list of values and multiplies each one by a base increment (in ms) to form a list of durations. The list of values can be created either by providing a (closed) range or by hand-crafting the list of values.
+
+### Example using a range
+Given a base increment of 100ms and a range of 1-3. The resulting durations list will be:
+
+* 100ms (1 * 100ms)
+* 200ms (2 * 100ms)
+* 300ms (3 * 100ms)
+
+Note that the range doesn't have to start from 1. The range start and end can be any (positive) integer (where end is > start).
+
+### Example using hand-crafted values
+Given a base increment of 100ms and a hand-crafted list of values: [2, 4, 6]:
+
+* 200ms (2 * 100ms)
+* 400ms (4 * 100ms)
+* 600ms (6 * 100ms)
+
+Hand crafting is useful when you don't want each integer in a range to be included, such as in the above example where 3 and 5 are omitted.
+
+### Deviation factor
+A deviation factor can be specified which allows each duration in the list to vary by a fraction between 0-1. Note that this is applied at the point that the _generator makes an event_, not at the point at which the durations list is produced. This is a subtle difference but important because the result of this is that the durations that are ultimately produced will vary much more. For example:
+
+Given a base increment of 100ms, a range of 1-3 and a deviation factor of 0.5, the resulting durations _list_ will still be [100ms, 200ms, 300ms]. However, _each time_ when the generator actually requests a duration, the value could be anything within the following ranges for each value:
+
+* 100ms ± 50ms (100 * 0.5)
+* 200ms ± 100ms (200 * 0.5)
+* 300ms ± 150ms (300 * 0.5)
+
+Also note that the range of deviation is the full factor _either side_ of the value, rather than half of the factor either side.
+
+## Prescribed
+
+## Geometric
 
 # Glossary
 ## Figure
