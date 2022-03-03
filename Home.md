@@ -57,6 +57,28 @@ Also note that the range of deviation is the full factor _either side_ of the va
 ## Geometric
 This strategy creates a list of durations by calculating a [geometric progression](https://en.wikipedia.org/wiki/Geometric_progression) (also known as a geometric sequence) between the start and end values (in ms) of a range (closed) with the number steps specified. The first and last values in the list are the start and end of the range respectively.
 
+Here is how the sequence is calculated (in pseudocode):
+```
+// calculate the common ratio:
+commonRatio = pow((rangeEnd / rangeStart), (1 / noOfSteps - 1))
+
+// for each step (term in the sequence, starting at 0): 
+for(i = 0; i < noOfSteps; i++) {
+    rangeStart * pow(commonRatio, i);
+}
+```
+
+### Example
+Given a range of 256 to 4096 and 5 steps being required, the common ratio will be 2 and the sequence will be as follows:
+
+```
+0: 256 * 2^0 = 256 (2^0 = 1)
+1: 256 * 2^1 = 512 (2^1 = 2)
+2: 256 * 2^2 = 1024 (2^2 = 4)
+3: 256 * 2^3 = 2048 (2^3 = 8)
+4: 256 * 2^4 = 4096 (2^4 = 16)
+```
+
 # Glossary
 ## Figure
 A collection of particles at different points in time (created by choosing settings for each of the selection strategies).
