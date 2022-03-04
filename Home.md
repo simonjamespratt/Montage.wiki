@@ -35,7 +35,11 @@ for(i = 0; i < noOfSteps; i++) {
 
 Example:
 
-Given a range of 256 to 4096 and 5 steps being required, the common ratio will be 2 and the sequence will be as follows:
+Given
+- a range of 256 to 4096
+- 5 steps being required
+
+The common ratio will be 2 and the sequence will be as follows:
 
 0: 256 * 2^0 = 256 (2^0 = 1)
 1: 256 * 2^1 = 512 (2^1 = 2)
@@ -47,32 +51,53 @@ Given a range of 256 to 4096 and 5 steps being required, the common ratio will b
 ## Multiples
 Takes a list of values and multiplies each one by a base increment (in ms) to form a list of durations. The list of values can be created either by providing a (closed) range or by hand-crafting the list of values.
 
-### Example using a range
-Given a base increment of 100ms and a range of 1-3. The resulting durations list will be:
+Here is an example using a range:
 
-* 100ms (1 * 100ms)
-* 200ms (2 * 100ms)
-* 300ms (3 * 100ms)
+```
+Given
+- a base increment of 100ms
+- a range of 1-3
+
+The resulting durations list will be:
+
+100ms (1 * 100ms)
+200ms (2 * 100ms)
+300ms (3 * 100ms)
+```
 
 Note that the range doesn't have to start from 1. The range start and end can be any (positive) integer (where end is > start).
 
-### Example using hand-crafted values
-Given a base increment of 100ms and a hand-crafted list of values: [2, 4, 6]:
+Here is an example using hand-crafted values:
 
-* 200ms (2 * 100ms)
-* 400ms (4 * 100ms)
-* 600ms (6 * 100ms)
+```
+Given
+-a base increment of 100ms
+- a hand-crafted list of values: [2, 4, 6]:
+
+200ms (2 * 100ms)
+400ms (4 * 100ms)
+600ms (6 * 100ms)
+```
 
 Hand crafting is useful when you don't want each integer in a range to be included, such as in the above example where 3 and 5 are omitted.
 
-### Deviation factor
-A deviation factor can be specified which allows each duration in the list to vary by a fraction between 0-1. Note that this is applied at the point that the _generator makes an event_, not at the point at which the durations list is produced. This is a subtle difference but important because the result of this is that the durations that are ultimately produced will vary much more. For example:
+A **deviation factor** can be specified which allows each duration in the list to vary by a fraction between 0 and 1. Note that this is applied at the point that the _generator makes an event_, not at the point at which the durations list is produced. This is a subtle difference but important because the result of this is that the durations that are ultimately produced will vary much more. For example:
 
-Given a base increment of 100ms, a range of 1-3 and a deviation factor of 0.5, the resulting durations _list_ will still be [100ms, 200ms, 300ms]. However, _each time_ when the generator actually requests a duration, the value could be anything within the following ranges for each value:
+```
+Given
+- a base increment of 100ms
+- a range of 1-3
+- a deviation factor of 0.5
 
-* 100ms ± 50ms (100 * 0.5)
-* 200ms ± 100ms (200 * 0.5)
-* 300ms ± 150ms (300 * 0.5)
+The resulting durations list will still be [100ms, 200ms, 300ms].
+
+However, each time the generator actually requests a duration,
+the value could be anything within the following ranges for each value:
+
+100ms ± 50ms (100 * 0.5)
+200ms ± 100ms (200 * 0.5)
+300ms ± 150ms (300 * 0.5)
+```
 
 Also note that the range of deviation is the full factor _either side_ of the value, rather than half of the factor either side.
 
