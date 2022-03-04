@@ -165,8 +165,8 @@ Will then select from the subset when list items are requested.
 ```
 
 Note:
-* subset min must be > 0 and < subset max
-* subset max must be > subset min and not exceed the selectable list length
+* _subset min_ must be 1 or greater and not more than subset max
+* _subset max_ must not be less than subset min and not exceed the selectable list length
 
 Tip: If you don't want the Subset to have control over the subset size, you can configure subset min and max to be the same number.
 
