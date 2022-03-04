@@ -71,7 +71,7 @@ Here is an example using hand-crafted values:
 
 ```
 Given
--a base increment of 100ms
+- a base increment of 100ms
 - a hand-crafted list of values: [2, 4, 6]:
 
 200ms (2 * 100ms)
@@ -99,7 +99,7 @@ the value could be anything within the following ranges for each value:
 300ms ± 150ms (300 * 0.5)
 ```
 
-Also note that the range of deviation is the full factor _either side_ of the value, rather than half of the factor either side.
+Also note that the range of deviation is the _full factor_ either side of the value, rather than _half_ of the factor either side.
 
 ## Prescribed
 The simplest of the duration strategies. This allows for explicitly setting each duration value in a durations list.
@@ -114,9 +114,8 @@ The most basic selection strategy. It selects items at random with equal probabi
 A strategy that simply cycles through items in a list. Its default setting is to only cycle forwards through the list repeatedly. It can also cycle backwards and can be bidirectional.
 
 ## Granular Walk
-See Walk. The difference between this and Walk is that this will return fractional numbers within a sub range rather than integers. It is also configured differently. It requires the caller to provide a _deviation factor_ rather than an absolute value for the maximum step (as is the case for Walk). The deviation factor can be thought of as a fraction/proportion of the whole range (size of the list of items). Granular Walk will calculate the absolute value for the maximum step from the deviation factor supplied to it.
+See Walk. The difference between this and Walk is that this will return fractional numbers within a sub range rather than integers. It is also configured differently. It requires the caller to provide a _deviation factor_ rather than an absolute value for the maximum step (as is the case for Walk). The deviation factor can be thought of as a fraction/proportion of the whole range (size of the list of items). Granular Walk will calculate the absolute value for the maximum step from the deviation factor supplied to it. Some examples:
 
-### Examples
 ```
 [1, 2, 3, 1, 2, 3...] unidirectional, forwards
 [3, 2, 1, 3, 2, 1...] unidirectional, backwards
