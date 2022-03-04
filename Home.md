@@ -164,6 +164,12 @@ Internally the strategy:
 Will then select from the subset when list items are requested.
 ```
 
+Note:
+* subset min must be > 0 and < subset max
+* subset max must be > subset min and not exceed the selectable list length
+
+Tip: If you don't want the Subset to have control over the subset size, you can configure subset min and max to be the same number.
+
 ## Walk
 Takes a [random walk](https://en.wikipedia.org/wiki/Random_walk) through items in a list. By setting the max step, you limit the items selectable to ± max step around the last selected item. Within that sub range, there is equal probability of selection. The most basic form of Walk looks like this:
 
