@@ -148,7 +148,7 @@ The use of the ratios gives close control over the likelihood of selection of ea
 ## Serial
 This strategy follows the [Serialism](https://en.wikipedia.org/wiki/Serialism) approach. After the selection of an initial list item (which is done with equal probability for all items), subsequent calls to get an item will prevent previously selected numbers from being selected again until all other possible list items have been selected.
 
-##Subset
+## Subset
 Returns items from a subset of the selectable list. Given configuration for _subset min_ and _subset max_ it picks a subset size (between min and max with equal probability) and chooses (unique) values from the selectable list to populate the subset. When items are requested, it returns items from the subset (with equal probability). Here's an example:
 
 ```
